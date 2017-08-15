@@ -37,9 +37,9 @@ The geofrenzy nodes:
 <!-- links and images -->
 [gfsrc]: https://github.com/roadnarrows-robotics/geofrenzy.git
 [gfportal]: https://portal.geofrenzy.net
-[gfwiki]: https://github.com/roadnarrows-robotics/wiki
-[gfserver]: https://github.com/roadnarrows-robotics/wiki/gf_server
-[gfmapserver]: https://github.com/roadnarrows-robotics/wiki/gf_map_server
-[gfvcloud]: https://github.com/roadnarrows-robotics/wiki/gf_vcloud
+[gfwiki]: https://github.com/roadnarrows-robotics/geofrenzy/wiki
+[gfserver]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/gf_server
+[gfmapserver]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/gf_map_server
+[gfvcloud]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/gf_vcloud
 [gfsensorrelay]: https://github.com/roadnarrows-robotics/wiki/gf_sensor_relay
 [gfoverview]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/images/gfoverview.png
