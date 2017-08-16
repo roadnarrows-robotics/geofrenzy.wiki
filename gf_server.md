@@ -1,31 +1,147 @@
 # gf_server
+The gf_server provides the bridge service between the native Geofrenzy Portal
+protocol located in the "cloud" and the ROS robotic ecosystem. The Portal
+provides situational awareness of access rights with registered areas (fences).
+This information is in the form of a feature collection specifying
+perimeters and entitlements.
 
-what is a feature collection?
+## Backgroud
+The complexities of ground and airspace access rights (entitlements) and
+dynamic airspace regions and flight corridors have grown.
+In respect to robotics and intelligent systems, the primary forcing elements
+effecting complexity are:
+* Unmanned Aircraft System (UAS)
+* Autonomous ground vehicles
+* Mobile Digital Rights Management (mDRM)
+* Flexibility
 
-what is a feature?
+Some use case may best illustrate: 
 
-what is a fence?
+#### Don't Look
+A virtual fence defining a restricted airspace for drones where:
+1) The drone cannot flow lower than 100 feet.
+2) No active cameras are allowed within the airspace.
 
-what is an entitlement?
+#### Fire
+With an emergency, such as a structure fire, a temporary restricted airspace
+can be quickly registered to limit access to emergency personnel and vehicles
+only.
 
-what is a geofrenzy class index?
+#### Shhh
+A theater defines a fence where all mobiles are forced to enter silent mode.
+Sweet.
 
-what is a geofrenzy entitlement index?
+## Terms and Concepts
+
+#### What is a feature collection?
+A feature collection is simply a collection of features.
+
+#### What is a feature?
+A feature specifies a set of entitlements associated with a set of fences.
+
+#### What is a fence?
+A fence is a virtual area with a perimeter specified as a list of latitude
+and longitude coordinates defining a polygonal area.
+A fence is typically closed, but is not required to be so.
+
+#### What is an entitlement?
+An entitlement defines rights and privileges of the associated fences, along
+with a 'in' or 'out' dwell state. There a several defined data types associated
+with an entitlement.
+
+#### What is a Geofrenzy Class Index?
+A Geofrenzy Class Index is a 64-bit integer **_gci_** that
+uniquely identifies each registered user.
+It is used by the Geofrenzy Portal to identify the requestor
+along with identifying feature ownership.
+
+#### What is a Geofrenzy Entitlement Index?
+A Geofrenzy Entitlement Index is a 64-bit integer **_gei_** that provides
+semantic information about an entitlement.
 
 ## Issues
+* Given the current Geofrenzy Portal implemenation, each ROS gf_server node
+must run under a unique class index name. A better approach may be as a
+stateless server, independent of the user.
+* The data returned from the Geofrenzy Portal will most likely change to 
+various types of requests.
+* There semantic sense of an entitlement must more rigorously defined.
+
+## Execution Cycle
+1. Recieve current latitue, longitude, and altitude fix from requestor.
+2. if new fix is greater than minimum
+   1. Fetch data from Portal or from a file.
+   2. Update internal information.
+   3. Publish 
 
 ## Published Topics
-* geofrenzy/featureCollection/json ()
+* geofrenzy/featureCollection/json (geofrenzy/GfJsonFeatureCollection)
+
+  The Json feature collection specifies as set of geographical features
+  specified as a json string.
 
 * geofrenzy/featureCollection/geo (geofrenzy/GfGeoFeatureCollection)
 
-* geofrenzy/featureCollection/dist
+  The geographical feature collection specifies as set of geographical features.
+  Each feature specifies as set of fences along with their associated 
+  entitlement. The fences are geographic latitude and longitude coordinates.
+
+* geofrenzy/featureCollection/distance (geofrenzy/GfDistFeatureCollection)
+
+  The distance feature collection specifies as set of geographical features.
+  Each feature specifies as set of fences along with their associated 
+  entitlement. The fences are distances from a requestor's fix location.
+
+* geofrenzy/**_gei_**/dwell/json (geofrenzy/GfDwellJson)
+
+  A Json dwell message specifies a current entitlement in relation to the
+  tracked location encoded as a Json string.
+  Per each entitlement found in the retrieved feature collection,
+a json dwell message will be published.
+
+* geofrenzy/**_gei_**/dwell/boolset (geofrenzy/GfDwellBoolset)
+
+  A boolset entitlement message specifies a set of boolean bits relevant to the
+  class and entitlement indices. 
+  Per each boolset entitlement found in the retrieved feature collection,
+  a boolset dwell message will be published.
+
+* geofrenzy/**_gei_**/dwell/color (geofrenzy/GfDwellColor)
+
+  A color entitlement message specifies color attributes relevant to the
+  class and entitlement indices. 
+  Per each color entitlement found in the retrieved feature collection,
+  a color dwell message will be published.
+
+* geofrenzy/**_gei_**/dwell/profile (geofrenzy/GfDwellProfile)
+
+  A profile entitlement message specifies a generalized unsigned integer
+  value attributes relevant to the class and entitlement indices. 
+  Per each profile entitlement found in the retrieved feature collection,
+  a profile dwell message will be published.
+
+* geofrenzy/**_gei_**/dwell/threshold (geofrenzy/GfDwellThreshold)
+
+  A threshold entitlement message specifies an upper and lower threshold
+  relevant to the class and entitlement indices. 
+  Per each threshold entitlement found in the retrieved feature collection,
+  a threshold dwell message will be published.
 
 ## Subscribed Topics
 * /fix ([sensor_msgs/NavSatFix][msgfix])
 
+  Requestor's navigation satellite fix.
+
 ## Services
-* geofrenzy/get_entitlement ()
+* geofrenzy/get_entitlement (goefrenzy/GetEntitlement)
+
+  Get an entitlement from the retrieved feature collection. The returned
+  entitlement is encoded as a json string.
+
+* geofrenzy/get_entitlement (goefrenzy/GetEntitlementList)
+
+  Get the list of Geofrenzy entitlement indices and data base type for all
+  entitlements in the retrieved feature collection.
 
 ## Parameters
 * ~gf_server_<b><em>idx</em></b>/geofrenzy_min_distance (double, default: 0.0)
@@ -46,11 +162,10 @@ what is a geofrenzy entitlement index?
 
   As an alternative to accessing the Geofrenzy Portal, a local file maybe 
   specified. The contents of the file must be specified as a json feature
-  collection.
-
-  The file is reread every loop cycle so that the file may be updated
-  externally. File locking is used for contention control.
+  collection. The file is reread every loop cycle so that the file may be
+  updated externally. File locking is used for contention control.
 
 <!-- links -->
+[home]: https://github.com/roadnarrows-robotics/geofrenzy/wiki
 [msgfix]: http://docs.ros.org/api/sensor_msgs/html/msg/NavSatFix.html
 [msgfcgeo]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/msg/GfGeoFeatureCollection.html
