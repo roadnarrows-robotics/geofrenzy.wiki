@@ -25,7 +25,7 @@ ecosystem.
 
 [![Geofrenzy Overview][gfoverview]][gfoverview]
 
-In the above overview, _idx_ is an assigned geofrenzy class index. Multiple
+In the above overview, **_gci_** is an assigned geofrenzy class index. Multiple
 instantances, each with different class index, may be ran.
 
 The geofrenzy nodes:

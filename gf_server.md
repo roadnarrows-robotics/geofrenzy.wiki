@@ -1,9 +1,11 @@
 # gf_server
-The gf_server provides the bridge service between the native Geofrenzy Portal
+The <em>gf_server</em> ROS node provides the bridge service between the native
+Geofrenzy Portal
 protocol located in the "cloud" and the ROS robotic ecosystem. The Portal
-provides situational awareness of access rights with registered areas (fences).
-This information is in the form of a feature collection specifying
-perimeters and entitlements.
+provides situational awareness of access rights within registered areas
+(fences).
+This information is retrieved in the form of a json feature collection string
+specifying fence perimeters and entitlements.
 
 ## Backgroud
 The complexities of ground and airspace access rights (entitlements) and
@@ -15,11 +17,10 @@ effecting complexity are:
 * Mobile Digital Rights Management (mDRM)
 * Flexibility
 
-Some use case may best illustrate: 
-
+### Use Cases
 #### Don't Look
 A virtual fence defining a restricted airspace for drones where:
-1) The drone cannot flow lower than 100 feet.
+1) The drone cannot fly lower than 100 feet.
 2) No active cameras are allowed within the airspace.
 
 #### Fire
@@ -32,7 +33,6 @@ A theater defines a fence where all mobiles are forced to enter silent mode.
 Sweet.
 
 ## Terms and Concepts
-
 #### What is a feature collection?
 A feature collection is simply a collection of features.
 
@@ -133,32 +133,32 @@ a json dwell message will be published.
   Requestor's navigation satellite fix.
 
 ## Services
-* geofrenzy/get_entitlement (goefrenzy/GetEntitlement)
+* geofrenzy/get_entitlement (geofrenzy/GetEntitlement)
 
   Get an entitlement from the retrieved feature collection. The returned
   entitlement is encoded as a json string.
 
-* geofrenzy/get_entitlement (goefrenzy/GetEntitlementList)
+* geofrenzy/get_entitlement (geofrenzy/GetEntitlementList)
 
   Get the list of Geofrenzy entitlement indices and data base type for all
   entitlements in the retrieved feature collection.
 
 ## Parameters
-* ~gf_server_<b><em>idx</em></b>/geofrenzy_min_distance (double, default: 0.0)
+* ~gf_server_<b><em>gci</em></b>/geofrenzy_min_distance (double, default: 0.0)
 
   The minimum distance threshold. Any distances from the last fixed location
   less than the minimum is treated as the same location.
 
   Units: meters 
 
-* ~gf_server_<b><em>idx</em></b>/geofrenzy_roi_level (double, default: 6000.0)
+* ~gf_server_<b><em>gci</em></b>/geofrenzy_roi_level (double, default: 6000.0)
 
   The Geofrenzy Portal region of interest level. Geofrenzy features greater
   than this distance will not be retrieved.
 
   Units: meters
 
-* ~gf_server_<b><em>idx</em></b>/geofrenzy_fence_filename (string, default: None)
+* ~gf_server_<b><em>gci</em></b>/geofrenzy_fence_filename (string, default: None)
 
   As an alternative to accessing the Geofrenzy Portal, a local file maybe 
   specified. The contents of the file must be specified as a json feature
