@@ -6,7 +6,7 @@ functions for Geofrenzy virtual fences.
 * geofrenzy/map ([nav_msgs/OccupancyGrid][msgmap])
 
   This topic specifies a 2D grid map, in which each cell represents the
-  probability of occupancy.
+  probability of occupancy. The map is populated with the fence locations.
 
 * geofrenzy/map_metadata ([nav_msgs/MapMetaData][msgmapmeta])
 

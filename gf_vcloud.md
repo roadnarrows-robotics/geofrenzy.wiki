@@ -53,7 +53,7 @@ for Geofrenzy virtual fences.
   (double, default: -&pi;/2 (-90&deg;))
 
   Specifies the virtual sensor's minimum horizontal field of view angle
-  measured from the x+ axis.
+  measured counter-clockwise from the x+ axis.
 
   Modes: 0(sensor)<br>
   Units: radians
@@ -62,7 +62,7 @@ for Geofrenzy virtual fences.
   (double, default: &pi;/2 (90&deg;))
 
   Specifies the virtual sensor's maximum horizontal field of view angle
-  measured from the x+ axis.
+  measured counter-clockwise from the x+ axis.
 
   Modes: 0(sensor)<br>
   Units: radians
@@ -71,7 +71,7 @@ for Geofrenzy virtual fences.
   (double, default: &pi;/4 (45&deg;))
 
   Specifies the virtual sensor's minimum vertical field of view angle
-  measured from the z+ axis.
+  measured downward from the z+ axis.
 
   Modes: 0(sensor)<br>
   Units: radians
@@ -80,7 +80,7 @@ for Geofrenzy virtual fences.
   (double, default: &pi;/2 (90&deg;))
 
   Specifies the virtual sensor's maximum vertical field of view angle
-  measured from the z+ axis.
+  measured downward from the z+ axis.
 
   Modes: 0(sensor)<br>
   Units: radians

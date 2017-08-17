@@ -4,7 +4,7 @@ Geofrenzy Portal
 protocol located in the "cloud" and the ROS robotic ecosystem. The Portal
 provides situational awareness of access rights within registered areas
 (fences).
-This information is retrieved in the form of a json feature collection string
+This information retrieved is in the form of a json feature collection string
 specifying fence perimeters and entitlements.
 
 ## Backgroud
@@ -15,21 +15,22 @@ effecting complexity are:
 * Unmanned Aircraft System (UAS)
 * Autonomous ground vehicles
 * Mobile Digital Rights Management (mDRM)
-* Flexibility
+* Rapid flexibility
 
 ### Use Cases
 #### Don't Look
-A virtual fence defining a restricted airspace for drones where:
+A virtual fence can be defined for a restricted airspace for drones where:
 1) The drone cannot fly lower than 100 feet.
 2) No active cameras are allowed within the airspace.
 
 #### Fire
-With an emergency, such as a structure fire, a temporary restricted airspace
-can be quickly registered to limit access to emergency personnel and vehicles
-only.
+With an emergency situation, such as a fire, a temporary restricted airspace
+can be quickly registered and disseminated to limit access only to emergency
+personnel and vehicles.
 
 #### Shhh
-A theater defines a fence where all mobiles are forced to enter silent mode.
+A theater complex can define a set of fences, each circumscribing a theater.
+Within each fence, all mobiles are forced to enter silent mode.
 Sweet.
 
 ## Terms and Concepts
@@ -46,7 +47,7 @@ A fence is typically closed, but is not required to be so.
 
 #### What is an entitlement?
 An entitlement defines rights and privileges of the associated fences, along
-with a 'in' or 'out' dwell state. There a several defined data types associated
+with an 'in' or 'out' dwell state. There a several defined data types associated
 with an entitlement.
 
 #### What is a Geofrenzy Class Index?
@@ -65,11 +66,11 @@ must run under a unique class index name. A better approach may be as a
 stateless server, independent of the user.
 * The data returned from the Geofrenzy Portal will most likely change to 
 various types of requests.
-* There semantic sense of an entitlement must more rigorously defined.
+* The semantic context of entitlements must be more rigorously defined.
 
 ## Execution Cycle
 1. Recieve current latitue, longitude, and altitude fix from requestor.
-2. if new fix is greater than minimum
+2. If the new fix is greater than minimum distance from the last fix:
    1. Fetch data from Portal or from a file.
    2. Update internal information.
    3. Publish 
@@ -78,13 +79,14 @@ various types of requests.
 * geofrenzy/featureCollection/json (geofrenzy/GfJsonFeatureCollection)
 
   The Json feature collection specifies as set of geographical features
-  specified as a json string.
+  encoded as a json string.
 
 * geofrenzy/featureCollection/geo (geofrenzy/GfGeoFeatureCollection)
 
   The geographical feature collection specifies as set of geographical features.
   Each feature specifies as set of fences along with their associated 
-  entitlement. The fences are geographic latitude and longitude coordinates.
+  entitlements. The fences are specified in geographic latitude and longitude
+  coordinates.
 
 * geofrenzy/featureCollection/distance (geofrenzy/GfDistFeatureCollection)
 
@@ -95,7 +97,7 @@ various types of requests.
 * geofrenzy/**_gei_**/dwell/json (geofrenzy/GfDwellJson)
 
   A Json dwell message specifies a current entitlement in relation to the
-  tracked location encoded as a Json string.
+  tracked location, encoded as a Json string.
   Per each entitlement found in the retrieved feature collection,
 a json dwell message will be published.
 
@@ -140,14 +142,14 @@ a json dwell message will be published.
 
 * geofrenzy/get_entitlement (geofrenzy/GetEntitlementList)
 
-  Get the list of Geofrenzy entitlement indices and data base type for all
+  Get the list of Geofrenzy entitlement indices and base data types for all
   entitlements in the retrieved feature collection.
 
 ## Parameters
 * ~gf_server_<b><em>gci</em></b>/geofrenzy_min_distance (double, default: 0.0)
 
   The minimum distance threshold. Any distances from the last fixed location
-  less than the minimum is treated as the same location.
+  less than the minimum are treated as the same location.
 
   Units: meters 
 
@@ -162,7 +164,7 @@ a json dwell message will be published.
 
   As an alternative to accessing the Geofrenzy Portal, a local file maybe 
   specified. The contents of the file must be specified as a json feature
-  collection. The file is reread every loop cycle so that the file may be
+  collection. The file is reread every loop cycle so that it may be
   updated externally. File locking is used for contention control.
 
 <!-- links -->
