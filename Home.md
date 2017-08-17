@@ -25,8 +25,8 @@ ecosystem.
 
 [![Geofrenzy Overview][gfoverview]][gfoverview]
 
-In the above overview, **_gci_** is an assigned geofrenzy class index. Multiple
-instantances, each with different class index, may be ran.
+In the above overview, **_gci_** is an assigned Geofrenzy class index. Multiple
+instantances, each with different class index, may be ran concurrently.
 
 The geofrenzy nodes:
 * [gf_server][gfserver] Geofrenzy portal bridge server. 

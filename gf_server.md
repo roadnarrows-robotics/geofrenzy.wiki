@@ -10,7 +10,7 @@ specifying fence perimeters and entitlements.
 ## Backgroud
 The complexities of ground and airspace access rights (entitlements) and
 dynamic airspace regions and flight corridors have grown.
-In respect to robotics and intelligent systems, the primary forcing elements
+In respect to robotics and intelligent systems, the primary forcing agents
 effecting complexity are:
 * Unmanned Aircraft System (UAS)
 * Autonomous ground vehicles
