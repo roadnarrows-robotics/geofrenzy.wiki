@@ -41,5 +41,5 @@ The geofrenzy nodes:
 [gfserver]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/gf_server
 [gfmapserver]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/gf_map_server
 [gfvcloud]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/gf_vcloud
-[gfsensorrelay]: https://github.com/roadnarrows-robotics/wiki/gf_sensor_relay
+[gfsensorrelay]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/gf_sensor_relay
 [gfoverview]: https://github.com/roadnarrows-robotics/geofrenzy/wiki/images/gfoverview.png
